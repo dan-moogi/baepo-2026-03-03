@@ -9,14 +9,15 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://localhost:27017/nuna-todo-app";
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5000";
 
 // JSON 바디 파싱
 app.use(express.json());
 
-// CORS 허용 (개발용 - 전체 오리진 허용)
+// CORS 설정: 프론트엔드 도메인 허용
 app.use(
   cors({
-    origin: "*",
+    origin: FRONTEND_ORIGIN,
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   })
 );
