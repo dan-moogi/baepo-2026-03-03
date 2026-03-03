@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>할 일 앱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <div class="app-header-title">할 일 목록</div>
+        <div class="app-header-date" id="dateText"></div>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <div class="input-row">
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="새 할 일을 입력하고 Enter 또는 추가 버튼을 누르세요"
+        />
+        <button id="addBtn" disabled>추가</button>
+      </div>
+
+      <div id="emptyText" class="empty">아직 할 일이 없습니다. 하나 만들어 볼까요?</div>
+      <ul id="todoList" class="todo-list"></ul>
+
+      <div class="footer-info">
+        <div id="countText">총 0개</div>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">전체</button>
+          <button class="filter-btn" data-filter="active">진행중</button>
+          <button class="filter-btn" data-filter="completed">완료</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
