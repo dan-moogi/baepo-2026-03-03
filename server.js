@@ -10,6 +10,10 @@ const PORT = process.env.PORT || 5000;
 const MONGO_URI =
   process.env.MONGO_URI || "mongodb://localhost:27017/nuna-todo-app";
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5000";
+const ALLOWED_ORIGINS = [
+  FRONTEND_ORIGIN,
+  "https://new-rrr.vercel.app",
+];
 
 // JSON 바디 파싱
 app.use(express.json());
@@ -17,7 +21,7 @@ app.use(express.json());
 // CORS 설정: 프론트엔드 도메인 허용
 app.use(
   cors({
-    origin: FRONTEND_ORIGIN,
+    origin: ALLOWED_ORIGINS,
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
   })
 );

@@ -10,8 +10,13 @@ let todos = [];
 let currentFilter = "all";
 let editingId = null;
 
-// 백엔드 기본 주소 (Node 서버와 동일 오리진)
-const API_BASE = "/api/todos";
+// 백엔드 기본 주소
+// - 로컬 개발: Node 서버와 동일 오리진 (http://localhost:5000)
+// - 배포(예: Vercel https://new-rrr.vercel.app): 공개 백엔드 URL 사용
+const API_BASE =
+  window.location.origin === "https://new-rrr.vercel.app"
+    ? "https://nuna-todo-backend-2026-03-03.herokuapp.com/api/todos"
+    : "/api/todos";
 
 function formatToday() {
   const now = new Date();
